@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tri Gusti Fachrizal — Visual Designer · Fotografer · Videografer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #0a0a0b; color: #f4f4f5; font-family: 'Sora', sans-serif; overflow-x: hidden; }
+  ::selection { background: #ff2d55; color: #fff; }
+  a { color: inherit; }
+  button { cursor: pointer; }
+
+  @keyframes floatUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes shimmer {
+    0%   { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+
+  /* NAV */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 40px;
+    background: rgba(10,10,11,0.75);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    transition: padding 0.3s;
+  }
+  .nav-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: 20px; letter-spacing: -0.02em;
+    color: #f4f4f5; text-decoration: none;
+  }
+  .nav-logo span { color: #ff2d55; }
+  .nav-links { display: flex; gap: 28px; align-items: center; }
+  .nav-links a {
+    font-size: 13.5px; color: #a1a1aa; text-decoration: none;
+    letter-spacing: 0.01em; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: #f4f4f5; }
+  .nav-cta {
+    font-size: 13px; font-weight: 600; color: #0a0a0b !important;
+    background: linear-gradient(135deg,#ff6a2b,#ff2d55);
+    padding: 9px 20px; border-radius: 999px;
+  }
+  .nav-cta:hover { opacity: 0.9; }
+
+  /* SECTIONS */
+  .container { max-width: 1280px; margin: 0 auto; padding-left: 40px; padding-right: 40px; }
+  .section-label {
+    font-size: 11.5px; letter-spacing: 0.2em; text-transform: uppercase;
+    font-weight: 600; margin-bottom: 14px;
+  }
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+    font-size: clamp(32px,4.4vw,58px); line-height: 1; letter-spacing: -0.03em; margin: 0;
+  }
+  .section-header { margin-bottom: 44px; }
+
+  /* HERO */
+  #top {
+    position: relative; padding: 152px 40px 100px;
+    max-width: 1280px; margin: 0 auto;
+  }
+  .hero-grid {
+    display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; align-items: center;
+  }
+  .hero-left { animation: floatUp 0.8s ease both; }
+  .hero-name {
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+    font-size: clamp(50px,7.5vw,108px); line-height: 0.9;
+    letter-spacing: -0.035em; margin: 0; color: #fafafa;
+  }
+  .hero-role {
+    font-family: 'Space Grotesk', sans-serif; font-weight: 500;
+    font-size: clamp(17px,2.2vw,28px); letter-spacing: -0.01em; margin: 20px 0 0;
+    background: linear-gradient(100deg,#ff6a2b,#ff2d55,#8b5cf6,#3b82f6);
+    background-size: 200% auto;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: shimmer 6s linear infinite alternate;
+  }
+  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 40px; }
+  .btn-primary {
+    font-size: 14px; font-weight: 600; color: #0a0a0b; text-decoration: none;
+    background: linear-gradient(135deg,#ff6a2b,#ff2d55);
+    padding: 14px 28px; border-radius: 999px; transition: opacity 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.88; }
+  .btn-ghost {
+    font-size: 14px; font-weight: 500; color: #f4f4f5; text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.18); padding: 14px 28px; border-radius: 999px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.38); background: rgba(255,255,255,0.05); }
+  .hero-photo {
+    position: relative; aspect-ratio: 3/4; border-radius: 20px; overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.1); background: #141416;
+    animation: floatUp 0.8s 0.18s ease both;
+  }
+  .hero-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero-photo-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(160deg,rgba(255,45,85,0.10),transparent 55%,rgba(59,130,246,0.12));
+  }
+
+  /* ABOUT */
+  #about {
+    scroll-margin-top: 80px; padding: 80px 0;
+    background: linear-gradient(180deg,rgba(139,92,246,0.04),rgba(59,130,246,0.04));
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .about-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 64px; align-items: center; }
+  .about-photo-wrap {
+    position: relative; aspect-ratio: 4/5; border-radius: 18px; overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.08); background: #141416;
+  }
+  .about-photo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .about-photo-wrap::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(200deg,rgba(139,92,246,0.14),transparent 60%,rgba(59,130,246,0.12));
+  }
+  .about-text .section-label { color: #8b5cf6; }
+  .about-text h2 {
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+    font-size: clamp(32px,4vw,52px); line-height: 1.05; letter-spacing: -0.03em;
+    margin: 0 0 24px;
+  }
+  .about-text p {
+    font-size: 16px; line-height: 1.75; color: #a1a1aa; margin: 0 0 18px;
+  }
+  .about-tags { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+  .about-tag {
+    font-size: 12.5px; color: #d4d4d8; border: 1px solid rgba(255,255,255,0.12);
+    padding: 7px 16px; border-radius: 999px; font-weight: 500;
+  }
+
+  /* GRID SECTIONS */
+  .works-section { scroll-margin-top: 80px; padding: 80px 0; }
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(265px,1fr)); gap: 20px; }
+  .card-grid-video { display: grid; grid-template-columns: repeat(auto-fill,minmax(240px,1fr)); gap: 20px; }
+
+  .card-btn {
+    display: block; padding: 0; margin: 0; border: none; background: none;
+    color: inherit; font: inherit; text-align: left; width: 100%;
+    cursor: pointer;
+  }
+  .card-thumb {
+    position: relative; border-radius: 14px; overflow: hidden;
+    background: #141416; border: 1px solid rgba(255,255,255,0.07);
+  }
+  .card-thumb img, .card-thumb video {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform 0.6s cubic-bezier(0.2,0.8,0.2,1);
+  }
+  .card-btn:hover .card-thumb img,
+  .card-btn:hover .card-thumb video { transform: scale(1.06); }
+  .card-thumb-photo  { aspect-ratio: 4/5; }
+  .card-thumb-design { aspect-ratio: 9/16; }
+  .card-thumb-video  { aspect-ratio: 9/16; }
+  .card-meta {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; margin-top: 13px;
+  }
+  .card-title {
+    font-family: 'Space Grotesk', sans-serif; font-weight: 600;
+    font-size: 15px; color: #e4e4e7;
+  }
+  .card-cat { font-size: 11.5px; color: #71717a; white-space: nowrap; }
+  .play-btn {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    width: 56px; height: 56px; border-radius: 50%;
+    background: rgba(10,10,11,0.55);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.26);
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .card-btn:hover .play-btn { background: rgba(255,45,85,0.55); }
+  .play-arrow {
+    width: 0; height: 0;
+    border-left: 16px solid #fff;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    margin-left: 4px;
+  }
+  .video-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top,rgba(10,10,11,0.55),transparent 45%);
+  }
+
+  /* STATS */
+  #impact {
+    scroll-margin-top: 80px;
+    padding: 100px 0;
+    background: linear-gradient(180deg,rgba(255,45,85,0.04),rgba(59,130,246,0.04));
+    border-top: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .stats-header { text-align: center; margin-bottom: 54px; }
+  .stats-header .section-label { color: #a1a1aa; }
+  .stats-header h2 {
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+    font-size: clamp(32px,4.6vw,60px); line-height: 1; letter-spacing: -0.03em; margin: 0;
+  }
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .stat-card {
+    border-radius: 22px; padding: 40px 36px;
+    background: #0e0e10; position: relative; overflow: hidden;
+  }
+  .stat-card-warm  { border: 1px solid rgba(255,106,43,0.24); }
+  .stat-card-cool  { border: 1px solid rgba(139,92,246,0.24); }
+  .stat-card-glow {
+    position: absolute; top: -40px; right: -40px;
+    width: 180px; height: 180px; border-radius: 50%;
+  }
+  .stat-card-warm .stat-card-glow  { background: radial-gradient(circle,rgba(255,45,85,0.18),transparent 70%); }
+  .stat-card-cool .stat-card-glow  { background: radial-gradient(circle,rgba(59,130,246,0.18),transparent 70%); }
+  .stat-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 30px; }
+  .stat-dot { width: 9px; height: 9px; border-radius: 50%; }
+  .stat-dot-warm { background: linear-gradient(135deg,#ff6a2b,#ff2d55); }
+  .stat-dot-cool  { background: linear-gradient(135deg,#8b5cf6,#3b82f6); }
+  .stat-brand-name { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 18px; }
+  .stat-er-label {
+    font-size: 11.5px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: #71717a; margin-bottom: 6px;
+  }
+  .stat-er {
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+    font-size: clamp(58px,9vw,96px); line-height: 0.9; letter-spacing: -0.04em;
+    margin-bottom: 30px;
+  }
+  .stat-er-warm { background: linear-gradient(135deg,#ff6a2b,#ff2d55); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .stat-er-cool  { background: linear-gradient(135deg,#8b5cf6,#3b82f6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .stat-rows { display: flex; flex-direction: column; gap: 14px; }
+  .stat-row {
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-top: 1px solid rgba(255,255,255,0.07); padding-top: 13px;
+  }
+  .stat-row-label { font-size: 13.5px; color: #a1a1aa; }
+  .stat-row-val { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px; }
+  .stats-note { text-align: center; font-size: 12.5px; color: #52525b; margin: 26px 0 0; }
+
+  /* CONTACT */
+  #contact {
+    scroll-margin-top: 80px; padding: 120px 40px 80px;
+    max-width: 1280px; margin: 0 auto; text-align: center;
+  }
+  .contact-title {
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+    font-size: clamp(42px,7vw,100px); line-height: 0.95;
+    letter-spacing: -0.035em; margin: 0 0 44px;
+  }
+  .contact-title span {
+    background: linear-gradient(120deg,#ff6a2b,#ff2d55,#8b5cf6,#3b82f6);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .contact-ctas { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .contact-btn-wa {
+    font-size: 16px; font-weight: 600; color: #0a0a0b; text-decoration: none;
+    background: linear-gradient(135deg,#ff6a2b,#ff2d55);
+    padding: 16px 36px; border-radius: 999px; transition: opacity 0.2s;
+  }
+  .contact-btn-wa:hover { opacity: 0.88; }
+  .contact-btn-li {
+    font-size: 15px; font-weight: 500; color: #f4f4f5; text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.18); padding: 16px 32px; border-radius: 999px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .contact-btn-li:hover { border-color: rgba(255,255,255,0.38); background: rgba(255,255,255,0.05); }
+  .footer {
+    margin-top: 86px; padding-top: 30px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .footer-name { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px; }
+  .footer-copy { font-size: 12.5px; color: #52525b; }
+
+  /* DETAIL OVERLAY */
+  #detail-overlay {
+    display: none; position: fixed; inset: 0; z-index: 100;
+    background: #0a0a0b; overflow-y: auto;
+  }
+  #detail-overlay.open { display: block; }
+  .detail-bar {
+    position: sticky; top: 0; z-index: 2;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 40px;
+    background: rgba(10,10,11,0.84); backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .detail-back {
+    display: flex; align-items: center; gap: 9px;
+    padding: 9px 18px 9px 14px;
+    border: 1px solid rgba(255,255,255,0.16); border-radius: 999px;
+    background: none; color: #f4f4f5; font: inherit; font-size: 13.5px;
+    transition: border-color 0.2s;
+  }
+  .detail-back:hover { border-color: rgba(255,255,255,0.36); }
+  .detail-pos { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #71717a; }
+  .detail-body { max-width: 1100px; margin: 0 auto; padding: 52px 40px 100px; }
+  .detail-media {
+    border-radius: 18px; overflow: hidden;
+    background: #141416; border: 1px solid rgba(255,255,255,0.07);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 40px;
+  }
+  .detail-media img {
+    width: auto; max-width: 100%; max-height: 80vh;
+    object-fit: contain; display: block;
+  }
+  .detail-media video {
+    width: auto; max-width: 100%; max-height: 78vh;
+    display: block; background: #000;
+  }
+  .detail-info { display: grid; grid-template-columns: 1.4fr 1fr; gap: 52px; }
+  .detail-cat-label {
+    font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: #8b5cf6; margin-bottom: 14px; font-weight: 600;
+  }
+  .detail-title {
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+    font-size: clamp(34px,4.5vw,58px); line-height: 1.02;
+    letter-spacing: -0.03em; margin: 0 0 22px;
+  }
+  .detail-desc { font-size: 16px; line-height: 1.75; color: #a1a1aa; margin: 0; }
+  .detail-meta { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px; }
+  .detail-role-label {
+    font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: #71717a; margin-bottom: 8px;
+  }
+  .detail-role { font-size: 15px; color: #e4e4e7; margin-bottom: 32px; }
+  .detail-nav { display: flex; gap: 12px; }
+  .detail-nav-btn {
+    flex: 1; padding: 14px;
+    border: 1px solid rgba(255,255,255,0.16); border-radius: 12px;
+    background: none; color: #f4f4f5; font: inherit; font-size: 13.5px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .detail-nav-btn:hover { border-color: rgba(255,255,255,0.36); background: rgba(255,255,255,0.05); }
+
+  /* RESPONSIVE */
+  @media (max-width: 860px) {
+    .nav { padding: 16px 20px; }
+    .nav-links a:not(.nav-cta) { display: none; }
+    #top { padding: 110px 20px 70px; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-photo { max-width: 380px; }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-photo-wrap { max-width: 340px; }
+    .stats-grid { grid-template-columns: 1fr; }
+    .detail-info { grid-template-columns: 1fr; }
+    .container { padding-left: 20px; padding-right: 20px; }
+    #contact { padding: 80px 20px 60px; }
+    .detail-bar, .detail-body { padding-left: 20px; padding-right: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#top" class="nav-logo">Gusti<span>.</span></a>
+  <div class="nav-links">
+    <a href="#photography">Photo</a>
+    <a href="#design">Design</a>
+    <a href="#video">Video</a>
+    <a href="#impact">Impact</a>
+    <a href="#contact" class="nav-cta">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header id="top">
+  <div class="hero-grid">
+    <div class="hero-left">
+      <h1 class="hero-name">Tri Gusti<br>Fachrizal</h1>
+      <p class="hero-role">Visual Designer · Fotografer · Videografer</p>
+      <div class="hero-ctas">
+        <a href="#photography" class="btn-primary">Lihat Karya →</a>
+        <a href="#impact" class="btn-ghost">Social Media Performance</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="https://res.cloudinary.com/duqhnn1gc/image/upload/q_auto/f_auto/v1782118556/Gusti_Foto_Professional_1_z2hotl.png" alt="Tri Gusti Fachrizal">
+      <div class="hero-photo-overlay"></div>
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-photo-wrap">
+        <img src="https://res.cloudinary.com/duqhnn1gc/image/upload/q_auto/f_auto/v1782112574/20250307-DSC03466_om3uby.jpg" alt="Gusti — Behind the Lens">
+      </div>
+      <div class="about-text">
+        <div class="section-label" style="color:#8b5cf6;">About</div>
+        <h2>Lintas Disiplin,<br>Satu Visi Kreatif</h2>
+        <p>Visual Designer, Fotografer, dan Videografer yang bergerak di persimpangan estetika dan dampak nyata. Dari poster matchday yang viral hingga reels F&B yang menggerakkan engagement, saya mengerjakan setiap proyek dengan pendekatan yang cermat terhadap komposisi, warna, dan narasi.</p>
+        <p>Telah mengelola konten sosial media untuk <strong style="color:#f4f4f5;">LCC KTV</strong> — menghasilkan 8,4 juta tayangan dan engagement rate 11,94% dalam 30 hari — serta <strong style="color:#f4f4f5;">CV Karya Kreatif</strong>, dengan konsistensi kualitas lintas format.</p>
+        <div class="about-tags">
+          <span class="about-tag">Photography</span>
+          <span class="about-tag">Graphic Design</span>
+          <span class="about-tag">Videography</span>
+          <span class="about-tag">Social Media</span>
+          <span class="about-tag">Color Grading</span>
+          <span class="about-tag">Content Strategy</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTOGRAPHY -->
+<section id="photography" class="works-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label" style="color:#8b5cf6;">01 — Photography</div>
+      <h2 class="section-title">Photography</h2>
+    </div>
+    <div class="card-grid" id="photo-grid"></div>
+  </div>
+</section>
+
+<!-- GRAPHIC DESIGN -->
+<section id="design" class="works-section" style="padding-top:20px;">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label" style="color:#ff6a2b;">02 — Graphic Design</div>
+      <h2 class="section-title">Graphic Design</h2>
+    </div>
+    <div class="card-grid" id="design-grid"></div>
+  </div>
+</section>
+
+<!-- VIDEOGRAPHY -->
+<section id="video" class="works-section" style="padding-top:20px;">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label" style="color:#8b5cf6;">03 — Videography</div>
+      <h2 class="section-title">Videography</h2>
+    </div>
+    <div class="card-grid-video" id="video-grid"></div>
+  </div>
+</section>
+
+<!-- SOCIAL MEDIA PERFORMANCE -->
+<section id="impact">
+  <div class="container">
+    <div class="stats-header">
+      <div class="section-label">04 — Social Media Performance</div>
+      <h2 class="stats-header" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(32px,4.6vw,60px);line-height:1;letter-spacing:-0.03em;margin:0;">Social Media Performance</h2>
+    </div>
+    <div class="stats-grid">
+      <!-- LCC KTV -->
+      <div class="stat-card stat-card-warm">
+        <div class="stat-card-glow"></div>
+        <div class="stat-brand">
+          <span class="stat-dot stat-dot-warm"></span>
+          <span class="stat-brand-name">LCC KTV</span>
+        </div>
+        <div class="stat-er-label">Engagement Rate</div>
+        <div class="stat-er stat-er-warm">11.94%</div>
+        <div class="stat-rows">
+          <div class="stat-row"><span class="stat-row-label">Tayangan</span><span class="stat-row-val">8.445.371</span></div>
+          <div class="stat-row"><span class="stat-row-label">Akun Dijangkau</span><span class="stat-row-val">3.677.298</span></div>
+          <div class="stat-row"><span class="stat-row-label">Interaksi</span><span class="stat-row-val">1.007.991</span></div>
+        </div>
+      </div>
+      <!-- CV Karya Kreatif -->
+      <div class="stat-card stat-card-cool">
+        <div class="stat-card-glow"></div>
+        <div class="stat-brand">
+          <span class="stat-dot stat-dot-cool"></span>
+          <span class="stat-brand-name">CV Karya Kreatif</span>
+        </div>
+        <div class="stat-er-label">Engagement Rate</div>
+        <div class="stat-er stat-er-cool">6.32%</div>
+        <div class="stat-rows">
+          <div class="stat-row"><span class="stat-row-label">Tayangan</span><span class="stat-row-val">484.150</span></div>
+          <div class="stat-row"><span class="stat-row-label">Akun Dijangkau</span><span class="stat-row-val">328.530</span></div>
+          <div class="stat-row"><span class="stat-row-label">Interaksi</span><span class="stat-row-val">30.578</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="stats-note">Engagement Rate = (Interaksi ÷ Tayangan) × 100%. Sumber: Instagram Professional Dashboard, 30 hari terakhir.</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2 class="contact-title"><span>Let's Work<br>Together</span></h2>
+  <div class="contact-ctas">
+    <a href="https://wa.me/6282233889327" target="_blank" class="contact-btn-wa">WhatsApp · +62 822-3388-9327</a>
+    <a href="https://www.linkedin.com/in/gustif/" target="_blank" class="contact-btn-li">LinkedIn</a>
+  </div>
+  <div class="footer">
+    <span class="footer-name">Tri Gusti Fachrizal</span>
+    <span class="footer-copy">© 2026 — Visual Designer · Fotografer · Videografer</span>
+  </div>
+</section>
+
+<!-- DETAIL OVERLAY -->
+<div id="detail-overlay">
+  <div class="detail-bar">
+    <button class="detail-back" id="detail-close">← Kembali</button>
+    <span class="detail-pos" id="detail-pos"></span>
+  </div>
+  <div class="detail-body">
+    <div class="detail-media" id="detail-media"></div>
+    <div class="detail-info">
+      <div>
+        <div class="detail-cat-label" id="detail-cat"></div>
+        <h1 class="detail-title" id="detail-title"></h1>
+        <p class="detail-desc" id="detail-desc"></p>
+      </div>
+      <div class="detail-meta">
+        <div class="detail-role-label">Role</div>
+        <div class="detail-role" id="detail-role"></div>
+        <div class="detail-nav">
+          <button class="detail-nav-btn" id="detail-prev">← Sebelumnya</button>
+          <button class="detail-nav-btn" id="detail-next">Berikutnya →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DATA = {
+  photo: [
+    { url: "https://res.cloudinary.com/duqhnn1gc/image/upload/q_auto/f_auto/v1782112574/20250307-DSC03466_om3uby.jpg",   title: "Frame 01", cat: "Editorial",   role: "Fotografer · Lighting & Editing", desc: "Pengambilan gambar dengan perhatian pada cahaya dan komposisi. Diproses untuk mempertahankan tekstur dan mood pada kanvas gelap." },
+    { url: "https://res.cloudinary.com/duqhnn1gc/image/upload/q_auto/f_auto/v1782112568/20250307-DSC03456_qbaz2s.jpg",   title: "Frame 02", cat: "Editorial",   role: "Fotografer · Lighting & Editing", desc: "Studi karakter dan ekspresi. Fokus pada detail dan kedalaman warna yang konsisten dengan seri." },
+    { url: "https://res.cloudinary.com/duqhnn1gc/image/upload/q_auto/f_auto/v1782112462/20250307-DSC03253_sjdqyd.jpg",   title: "Frame 03", cat: "Editorial",   role: "Fotografer · Lighting & Editing", desc: "Komposisi yang memanfaatkan ruang negatif untuk menonjolkan subjek utama." },
+    { url: "https://res.cloudinary.com/duqhnn1gc/image/upload/q_auto/f_auto/v1782112443/20250307-DSC03234_jjhlxm.jpg",   title: "Frame 04", cat: "Portrait",    role: "Fotografer · Lighting & Editing", desc: "Potret dengan pencahayaan terarah, color grading hangat untuk membangun suasana." },
+    { url: "https://res.cloudinary.com/duqhnn1gc/image/upload/q_auto/f_auto/v1782112441/20250307-DSC03364_gf9hlq.jpg",   title: "Frame 05", cat: "Portrait",    role: "Fotografer · Lighting & Editing", desc: "Eksplorasi tone dan kontras untuk hasil yang dramatis namun tetap natural." },
+    { url: "https://res.cloudinary.com/duqhnn1gc/image/upload/q_auto/f_auto/v1782112438/20250307-DSC03239_ox2ero.jpg",   title: "Frame 06", cat: "Editorial",   role: "Fotografer · Lighting & Editing", desc: "Detail dan tekstur menjadi fokus utama dalam frame ini." },
+    { url: "https://res.cloudinary.com/duqhnn1gc/image/upload/q_auto/f_auto/v1782112264/20241213-_ITS0503_dgv9gs.jpg",   title: "Frame 07", cat: "Event",       role: "Fotografer · Lighting & Editing", desc: "Dokumentasi event dengan pendekatan yang tetap memperhatikan estetika dan storytelling." },
+    { url: "https://res.cloudinary.com/duqhnn1gc/image/upload/q_auto/f_auto/v1782112257/20250204-DSC02060_dxd7df.jpg",   title: "Frame 08", cat: "Documentary", role: "Fotografer · Lighting & Editing", desc: "Momen yang ditangkap secara candid, mengutamakan cerita di balik frame." },
+    { url: "https://res.cloudinary.com/duqhnn1gc/image/upload/q_auto/f_auto/v1782112255/20250204-DSC01988_drnil0.jpg",   title: "Frame 09", cat: "Documentary", role: "Fotografer · Lighting & Editing", desc: "Pendekatan dokumenter dengan atmosfer yang kuat." },
+    { url: "https://res.cloudinary.com/duqhnn1gc/image/upload/q_auto/f_auto/v1782112254/20250204-DSC02091_v29hga.jpg",   title: "Frame 10", cat: "Documentary", role: "Fotografer · Lighting & Editing", desc: "Pendekatan dokumenter dengan komposisi yang tetap diperhatikan." }
+  ],
+  design: [
+    { url: "https://res.cloudinary.com/duqhnn1gc/image/upload/q_auto/f_auto/v1782111944/Final_UCL_oosyam.png",                title: "Final UCL",            cat: "Matchday / Feed",      role: "Graphic Designer · Layout & Tipografi", desc: "Poster matchday untuk momen Final UEFA Champions League. Komposisi tipografi yang kuat dengan hierarki jelas untuk feed sosial media." },
+    { url: "https://res.cloudinary.com/duqhnn1gc/image/upload/q_auto/f_auto/v1782111972/Mexico_vs_Afrika_Selatan_qpic84.png", title: "Mexico vs South Africa", cat: "Matchday / Feed",     role: "Graphic Designer · Layout & Tipografi", desc: "Desain konten pertandingan dengan layout versus yang dinamis dan branding konsisten." },
+    { url: "https://res.cloudinary.com/duqhnn1gc/image/upload/q_auto/f_auto/v1782111958/Idul_Fitri_p4nvaz.png",               title: "Idul Fitri",           cat: "Greeting / Feed",      role: "Graphic Designer · Layout & Tipografi", desc: "Konten greeting Hari Raya Idul Fitri. Mengangkat nuansa hangat dengan tipografi yang rapi." },
+    { url: "https://res.cloudinary.com/duqhnn1gc/image/upload/q_auto/f_auto/v1782111958/Imlek_2026_apsiy7.png",               title: "Imlek 2026",           cat: "Greeting / Feed",      role: "Graphic Designer · Layout & Tipografi", desc: "Desain ucapan Tahun Baru Imlek dengan palet dan elemen visual yang sesuai tema." },
+    { url: "https://res.cloudinary.com/duqhnn1gc/image/upload/q_auto/f_auto/v1782111943/Idul_Adha_fudljf.png",                title: "Idul Adha",            cat: "Greeting / Feed",      role: "Graphic Designer · Layout & Tipografi", desc: "Konten greeting Idul Adha dengan komposisi yang bersih dan mudah terbaca." },
+    { url: "https://res.cloudinary.com/duqhnn1gc/image/upload/q_auto/f_auto/v1782111962/Hari_Kelahiran_Pancasila_jbg4af.png", title: "Hari Lahir Pancasila", cat: "Commemorative / Feed", role: "Graphic Designer · Layout & Tipografi", desc: "Konten peringatan Hari Lahir Pancasila dengan pendekatan visual yang khidmat." },
+    { url: "https://res.cloudinary.com/duqhnn1gc/image/upload/q_auto/f_auto/v1782111942/Hari_Waisak_nuvbqu.png",              title: "Hari Waisak",          cat: "Greeting / Feed",      role: "Graphic Designer · Layout & Tipografi", desc: "Desain ucapan Hari Waisak dengan suasana tenang dan harmonis." },
+    { url: "https://res.cloudinary.com/duqhnn1gc/image/upload/q_auto/f_auto/v1782111943/Bagi_Takjil_2_qvjunn.png",            title: "Bagi Takjil",          cat: "Campaign / Feed",      role: "Graphic Designer · Layout & Tipografi", desc: "Konten kampanye sosial untuk kegiatan bagi takjil. Visual yang ramah dan komunikatif." }
+  ],
+  video: [
+    { url: "https://res.cloudinary.com/duqhnn1gc/video/upload/q_auto/f_auto/v1782112361/Croissant_Minuman_Ganti_Ganti_2_w0kbol.mp4", title: "Croissant & Signature", cat: "Reels / F&B", role: "Videografer · Shoot, Edit & Color", desc: "Reels produk untuk konten F&B — menampilkan croissant dan rotasi signature drink dengan cut yang ritmis dan transisi yang enak ditonton." },
+    { url: "https://res.cloudinary.com/duqhnn1gc/video/upload/q_auto/f_auto/v1782112317/Minuman_Gonta_Ganti_hmye2g.mp4",             title: "Menu in Motion",        cat: "Reels / F&B", role: "Videografer · Shoot, Edit & Color", desc: "Reels rotasi menu minuman dengan pacing cepat dan timing yang pas untuk engagement di feed." },
+    { url: "https://res.cloudinary.com/duqhnn1gc/video/upload/q_auto/f_auto/v1782112298/Biji_Kopi_Fix_d3unlv.mp4",                   title: "Biji Kopi",             cat: "Reels / F&B", role: "Videografer · Shoot, Edit & Color", desc: "Konten close-up biji kopi dengan fokus pada tekstur, color grading hangat, dan storytelling singkat." }
+  ]
+};
+
+const LABELS = { photo: "Photography", design: "Graphic Design", video: "Videography" };
+
+let current = null;
+
+function buildGrids() {
+  // Photo grid
+  const pg = document.getElementById('photo-grid');
+  DATA.photo.forEach((item, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'card-btn';
+    btn.innerHTML = `
+      <div class="card-thumb card-thumb-photo">
+        <img src="${item.url}" alt="${item.title}" loading="lazy">
+      </div>
+      <div class="card-meta">
+        <span class="card-title">${item.title}</span>
+        <span class="card-cat">${item.cat}</span>
+      </div>`;
+    btn.addEventListener('click', () => openDetail('photo', i));
+    pg.appendChild(btn);
+  });
+
+  // Design grid
+  const dg = document.getElementById('design-grid');
+  DATA.design.forEach((item, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'card-btn';
+    btn.innerHTML = `
+      <div class="card-thumb card-thumb-design">
+        <img src="${item.url}" alt="${item.title}" loading="lazy">
+      </div>
+      <div class="card-meta">
+        <span class="card-title">${item.title}</span>
+        <span class="card-cat">${item.cat}</span>
+      </div>`;
+    btn.addEventListener('click', () => openDetail('design', i));
+    dg.appendChild(btn);
+  });
+
+  // Video grid
+  const vg = document.getElementById('video-grid');
+  DATA.video.forEach((item, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'card-btn';
+    btn.innerHTML = `
+      <div class="card-thumb card-thumb-video">
+        <video src="${item.url}" muted playsinline preload="metadata"></video>
+        <div class="video-overlay"></div>
+        <div class="play-btn"><span class="play-arrow"></span></div>
+      </div>
+      <div class="card-meta">
+        <span class="card-title">${item.title}</span>
+        <span class="card-cat">${item.cat}</span>
+      </div>`;
+    btn.addEventListener('click', () => openDetail('video', i));
+    vg.appendChild(btn);
+  });
+}
+
+function openDetail(section, index) {
+  current = { section, index };
+  renderDetail();
+  const overlay = document.getElementById('detail-overlay');
+  overlay.classList.add('open');
+  overlay.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+}
+
+function closeDetail() {
+  const overlay = document.getElementById('detail-overlay');
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+  // pause any playing video
+  const v = overlay.querySelector('video');
+  if (v) v.pause();
+  current = null;
+}
+
+function renderDetail() {
+  const { section, index } = current;
+  const item = DATA[section][index];
+  const arr = DATA[section];
+
+  document.getElementById('detail-pos').textContent =
+    `${LABELS[section]} · ${String(index+1).padStart(2,'0')} / ${arr.length}`;
+  document.getElementById('detail-cat').textContent = item.cat;
+  document.getElementById('detail-title').textContent = item.title;
+  document.getElementById('detail-desc').textContent = item.desc;
+  document.getElementById('detail-role').textContent = item.role;
+
+  const media = document.getElementById('detail-media');
+  if (section === 'video') {
+    media.innerHTML = `<video src="${item.url}" controls autoplay playsinline></video>`;
+  } else {
+    media.innerHTML = `<img src="${item.url}" alt="${item.title}">`;
+  }
+}
+
+function stepDetail(d) {
+  const arr = DATA[current.section];
+  current.index = (current.index + d + arr.length) % arr.length;
+  renderDetail();
+  document.getElementById('detail-overlay').scrollTop = 0;
+}
+
+document.getElementById('detail-close').addEventListener('click', closeDetail);
+document.getElementById('detail-prev').addEventListener('click', () => stepDetail(-1));
+document.getElementById('detail-next').addEventListener('click', () => stepDetail(1));
+document.addEventListener('keydown', (e) => {
+  if (!current) return;
+  if (e.key === 'Escape') closeDetail();
+  if (e.key === 'ArrowLeft')  stepDetail(-1);
+  if (e.key === 'ArrowRight') stepDetail(1);
+});
+
+buildGrids();
+</script>
+</body>
+</html>
